@@ -484,8 +484,10 @@ Everything is free for up to **5** dynamic variables, forever. A
 7-day full-featured trial has no cap.
 [Pro](https://dv-license.dv-license-server.workers.dev/buy)
 removes the limit and funds development — activate via *Dynamic Variables →
-Pro License → Activate Key* (5 devices, 10 on Unlimited; write me for
-activation resets).
+Pro License → Activate Key*. A license is for one person, on all of their
+devices; [Team](https://dv-license.dv-license-server.workers.dev/buy?seats=5)
+covers five people with one key. Keys bought before the Team plan keep their
+5 or 10 seats.
 
 ---
 
