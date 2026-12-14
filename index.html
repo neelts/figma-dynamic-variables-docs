@@ -96,6 +96,11 @@ button.run{background:var(--figma-color-bg-brand);border:none;color:var(--figma-
 button.run:hover{background:var(--figma-color-bg-brand-hover)}
 button.reset{background:none;border:none;color:var(--figma-color-text-secondary);font-size:11px;cursor:pointer;float:right;padding:2px 6px}
 button.reset:hover{color:var(--figma-color-text)}
+button.sharebtn{background:none;border:none;color:var(--figma-color-text-secondary);font-size:11px;cursor:pointer;float:right;padding:2px 6px}
+button.sharebtn:hover{color:var(--figma-color-text)}
+.play .sharednote{font-size:12px;margin:8px 0 0;padding:6px 10px;border-radius:6px;background:var(--figma-color-bg-brand-tertiary);color:var(--figma-color-text)}
+#shared h2{margin-top:28px}
+.exlinks{padding-left:20px}.exlinks li{margin:3px 0}
 .note{border-left:3px solid var(--figma-color-border-brand-strong);padding:8px 14px;background:var(--figma-color-bg-secondary);
   border-radius:0 8px 8px 0;font-size:13px;margin:14px 0}
 nav.toc{font-size:13px;background:var(--figma-color-bg-secondary);border:1px solid var(--figma-color-border);border-radius:13px;padding:12px 18px;margin:22px 0}
@@ -163,6 +168,12 @@ tr.exprrow td{padding:2px 8px 8px;border-bottom:1px solid var(--figma-color-bord
 <a href="#try">Try it</a> <a href="#start">Start here</a> <a href="#recipes">Recipes</a> <a href="#editor">The editor</a> <a href="#ai">AI editing</a> <a href="#reference">Reference</a> <a href="#faq">FAQ</a> <a href="#pro">Free &amp; Pro</a>
 </nav>
 
+<section id="shared" hidden>
+<h2>Example from a link <span class="pill">live</span></h2>
+<div class="play" id="shared-play"></div>
+<p class="dim">This is what the <a href="https://www.figma.com/community/plugin/1365339609215368041/dynamic-variables">Dynamic Variables plugin for Figma</a> does with your real variables: the formula goes in a variable's description and the plugin keeps the value in sync. Free for up to 5 dynamic variables. <a href="#start">How it works</a></p>
+</section>
+
 <h2 id="try">Try it — right here <span class="pill">live</span></h2>
 <p>These tables are <em>editable</em> — and so are the expressions: every one is a live code editor that saves itself a second after you stop typing, just like in the plugin (the <code>{{ }}</code> wrapper stays hidden, also like in the plugin). Change the base color and watch the derived shades recompute — exactly what the plugin does to your real Figma variables on every update.</p>
 <div class="play" data-example="cover"></div>
@@ -195,36 +206,45 @@ tr.exprrow td{padding:2px 8px 8px;border-bottom:1px solid var(--figma-color-bord
 
 <h2 id="recipes">Recipes</h2>
 <p class="dim">Each recipe is live — poke the base values. These exact expressions are pinned as tests against the real engine, so they can't drift out of date.</p>
+<p class="dim">More examples, each with its own link (they open at the top of this page). Every playground also has a <strong>share</strong> button that copies a link to it, including your edits.</p>
+<ul class="exlinks">
+<li><a href="#ex=type-scale">Type scale where each step is the previous one times a ratio</a></li>
+<li><a href="#ex=heading-scale">Heading sizes from a base size and a factor</a></li>
+<li><a href="#ex=percent-line-height">Line height and letter spacing as a percentage of the font size</a></li>
+<li><a href="#ex=oklch-offset">A color shifted in lightness and hue (OKLCH), driven by number variables</a></li>
+<li><a href="#ex=color-modifiers">Opacity and saturation variants of one base color</a></li>
+<li><a href="#ex=tint-shade">Tint and shade of a color</a></li>
+</ul>
 
-<h3>1. Color ramp from one seed — with a Global Function</h3>
+<h3 id="recipe-ramp">1. Color ramp from one seed — with a Global Function</h3>
 <p>A brand ramp where every shade derives from <code>seed</code>. The OKLCH math lives in <strong>one Global Function</strong>; every step is a one-line call that passes its own name — readable, and adding <code>ramp-300</code> later means adding a variable, not another copy of the formula. (Global Functions live in their own collection in the plugin — define once, call anywhere.)</p>
 <div class="play" data-example="ramp"></div>
 
-<h3>2. Spacing scale with density modes</h3>
+<h3 id="recipe-spacing">2. Spacing scale with density modes</h3>
 <p>The base carries per-mode values (Compact / Default / Comfortable). Steps reference it <em>relatively</em> — <code>$('./Base')</code> means "my sibling named Base" — so the group can be renamed or duplicated wholesale and keeps working.</p>
 <div class="play" data-example="spacing"></div>
 
-<h3>3. Type scale</h3>
+<h3 id="recipe-type">3. Type scale</h3>
 <p>Each heading builds on the previous one — reference the already-computed token instead of repeating the formula.</p>
 <div class="play" data-example="type"></div>
 
-<h3>4. Accessible on-color</h3>
+<h3 id="recipe-oncolor">4. Accessible on-color</h3>
 <p>Text that picks black or white by <em>actual contrast math</em>, per mode. Flip the background to something dark and watch the text flip.</p>
 <div class="play" data-example="oncolor"></div>
 
-<h3>5. Dark mode, derived from light</h3>
+<h3 id="recipe-dark">5. Dark mode, derived from light</h3>
 <p>Author the Light palette; Dark computes itself by inverting OKLCH lightness and damping chroma. One expression, both modes — <code>$$().mode</code> tells it where it's running.</p>
 <div class="play" data-example="dark"></div>
 
-<h3>6. Localization — languages as modes</h3>
+<h3 id="recipe-l10n">6. Localization — languages as modes</h3>
 <p>Modes don't have to be Light/Dark — make them <strong>EN / DE / FR</strong> and compose copy that translates itself. String variables substitute as raw text, so build sentences <em>inside</em> a string literal: <code>"$greeting, $user-name"</code>. One quirk worth knowing: punctuation glued to a reference gets read as part of the name (<code>$user-name!</code> ≠ <code>$user-name</code>) — keep it outside, <code>+ "!"</code>.</p>
 <div class="play" data-example="l10n"></div>
 
-<h3>7. Live data — the weather in New York</h3>
+<h3 id="recipe-weather">7. Live data — the weather in New York</h3>
 <p>Expressions can <code>fetch</code>. This pulls the current feels-like temperature in NYC from Open-Meteo (no API key) into a variable:</p>
 <div class="play" data-example="weather"></div>
 
-<h3>8. Motion variables (Timing &amp; Easing) — select, don't compute</h3>
+<h3 id="recipe-motion">8. Motion variables (Timing &amp; Easing) — select, don't compute</h3>
 <p>Figma's new Timing and Easing variable types are <strong>read-only for plugins</strong>: the Plugin API rejects every attempt to create one or write a value into one. The single exception — which this plugin turns into a feature — is that a motion variable may be <strong>aliased to another variable of the same type</strong>. So an expression on a Timing or Easing variable doesn't return a value; it returns the <strong>name</strong> of the variable it should follow:</p>
 <pre><code>// on Motion/duration (a TIMING variable):
 {{ $reduced-motion ? "slow" : "fast" }}          // same-collection names
@@ -679,7 +699,7 @@ function openPicker(btn, hexVal, onChange){
 }
 
 // ---------- render: build once, refresh result cells in place ----------
-const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 function cellContent(v, mode){
   const st = state(v);
   if (st.err[mode]) return `<span class="err" title="${esc(st.err[mode]).replace(/"/g,"&quot;")}">⚠ ${esc(st.err[mode])}</span>`;
@@ -707,32 +727,38 @@ function mount(root, ex){
   let idc = 0;
   Object.entries(model.collections).forEach(([cn,c]) => c.vars.forEach(v => v.id = `${cn}:${idc++}`));
 
-  let html = `<div class="playhead"><button class="reset">reset</button><h4>${ex.title}</h4><p class="hint">${ex.hint||""}</p></div>`;
+  // a shared (link-built) example is untrusted text: escape it, and run
+  // nothing until the visitor presses Run (root._armed survives a reset)
+  let armed = !ex.gated || !!root._armed;
+  const title = ex.shared ? esc(ex.title) : ex.title;
+  const hint = ex.shared ? "" : (ex.hint||"");
+  const note = armed ? "" : `<p class="sharednote">This example was written by whoever shared the link, not by these docs. Read the formulas first: pressing <strong>Run it</strong> runs them as JavaScript in your browser.</p>`;
+  let html = `<div class="playhead"><button class="reset">reset</button><button class="sharebtn" title="Copy a link to this example, including your edits">share</button><h4>${title}</h4><p class="hint">${hint}</p>${note}</div>`;
   if (model.globalFunctions){
     html += `<div class="gfbox"><p class="gfcap">Global Functions</p><div class="editor-wrapper" style="border-bottom:none"><div class="mhost" data-gf-host></div></div></div>`;
   }
   for (const [cName, coll] of Object.entries(model.collections)){
-    html += `<div class="colcap">${cName}</div>`;
-    html += `<div class="headrow"><div class="vmain">Variable</div><div class="modestrip">${coll.modes.map(m=>`<div class="mcell header">${m}</div>`).join("")}</div></div>`;
+    html += `<div class="colcap">${esc(cName)}</div>`;
+    html += `<div class="headrow"><div class="vmain">Variable</div><div class="modestrip">${coll.modes.map(m=>`<div class="mcell header">${esc(m)}</div>`).join("")}</div></div>`;
     for (const v of coll.vars){
       const nameCell = v.editableName
-        ? `<input class="nameinput" type="text" value="${esc(v.name)}" data-rename="${v.id}" title="Rename me — the expression reads its own name">`
+        ? `<input class="nameinput" type="text" value="${esc(v.name)}" data-rename="${esc(v.id)}" title="Rename me — the expression reads its own name">`
         : `<span class="vname">${esc(v.name)}</span>`;
       html += `<div class="vrow"><div class="vmain">${ICONS[v.type]||""}${nameCell}</div><div class="modestrip">`;
       for (const m of coll.modes){
         if (v.description){
-          html += `<div class="mcell" data-cell='${JSON.stringify([cName, v.id, m])}'></div>`;
+          html += `<div class="mcell" data-cell='${esc(JSON.stringify([cName, v.id, m]))}'></div>`;
         } else if (v.editable !== false){
           const val = v.values[m];
           if (v.type==="COLOR"){
             const hx = typeof val==="string" ? (val.startsWith("#")?val:"#"+val).toLowerCase() : figToHex(val);
-            html += `<div class="mcell"><button class="swbtn" data-pick='${JSON.stringify([v.id, m])}'><span class="sw" style="background:${hx}"></span><span class="truncate">${hexText(hx)}</span></button></div>`;
+            html += `<div class="mcell"><button class="swbtn" data-pick='${esc(JSON.stringify([v.id, m]))}'><span class="sw" style="background:${esc(hx)}"></span><span class="truncate">${esc(hexText(hx))}</span></button></div>`;
           } else if (v.type==="BOOLEAN"){
-            html += `<div class="mcell"><button class="boolsw${v.values[m]?" on":""}" role="switch" aria-checked="${!!v.values[m]}" data-bool='${JSON.stringify([v.id, m])}'><span class="knob"></span></button><span class="truncate">${v.values[m]}</span></div>`;
+            html += `<div class="mcell"><button class="boolsw${v.values[m]?" on":""}" role="switch" aria-checked="${!!v.values[m]}" data-bool='${esc(JSON.stringify([v.id, m]))}'><span class="knob"></span></button><span class="truncate">${esc(v.values[m])}</span></div>`;
           } else if (v.type==="FLOAT"){
-            html += `<div class="mcell"><input type="text" inputmode="decimal" class="num" value="${val}" data-base='${JSON.stringify([v.id, m, "number"])}'></div>`;
+            html += `<div class="mcell"><input type="text" inputmode="decimal" class="num" value="${esc(val)}" data-base='${esc(JSON.stringify([v.id, m, "number"]))}'></div>`;
           } else {
-            html += `<div class="mcell"><input type="text" value="${esc(val).replace(/"/g,"&quot;")}" data-base='${JSON.stringify([v.id, m, "text"])}'></div>`;
+            html += `<div class="mcell"><input type="text" value="${esc(val).replace(/"/g,"&quot;")}" data-base='${esc(JSON.stringify([v.id, m, "text"]))}'></div>`;
           }
         } else {
           html += `<div class="mcell"><span class="truncate">${esc(v.values[m])}</span></div>`;
@@ -740,7 +766,7 @@ function mount(root, ex){
       }
       html += `</div></div>`;
       if (v.description){
-        html += `<div class="editor-wrapper"><div class="mhost" data-edit="${v.id}"></div></div>`;
+        html += `<div class="editor-wrapper"><div class="mhost" data-edit="${esc(v.id)}"></div></div>`;
       }
     }
   }
@@ -779,10 +805,22 @@ function mount(root, ex){
       if (pv) try { pv.innerHTML = ex.preview(gv, model); } catch (e) { pv.innerHTML = ""; }
     };
   }
-  const reval = (delay=120) => { clearTimeout(root._t); root._t = setTimeout(()=>evaluateModel(model, root), delay); };
+  const reval = (delay=120) => { if (!armed) return; clearTimeout(root._t); root._t = setTimeout(()=>evaluateModel(model, root), delay); };
 
   root.querySelector(".reset").addEventListener("click", ()=>{ closePop(); (root._eds||[]).forEach(e=>e.dispose()); mount(root, ex); });
-  if (ex.manual) root.querySelector(".run").addEventListener("click", ()=>evaluateModel(model, root));
+  if (ex.manual) root.querySelector(".run").addEventListener("click", ()=>{
+    armed = true; if (ex.gated) root._armed = true;
+    root.querySelector(".sharednote")?.remove();
+    evaluateModel(model, root);
+  });
+  root.querySelector(".sharebtn").addEventListener("click", async ev => {
+    const btn = ev.currentTarget, url = shareUrl(ex, model);
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {}
+    if (!ok) { window.prompt("Copy this link:", url); return; }
+    btn.textContent = "link copied";
+    setTimeout(() => { btn.textContent = "share"; }, 1600);
+  });
 
   root.querySelectorAll("[data-base]").forEach(inp=>{
     if (inp.classList.contains("num")) inp.addEventListener("keydown", ev=>{
@@ -846,8 +884,110 @@ function mount(root, ex){
   const gfHost = root.querySelector("[data-gf-host]");
   if (gfHost) mountEditor(gfHost, model.globalFunctions.trim(), val => { model.globalFunctions = val; reval(0); }).then(e => root._eds.push(e));
 
-  if (!ex.manual) evaluateModel(model, root);
+  if (!ex.manual || (ex.gated && armed)) evaluateModel(model, root);
   else refresh(model, root);
+}
+
+// ---------- share links ----------
+// #ex=<name>  opens one of the examples defined in this file (runs at once).
+// #s=1.<data> carries a whole example in the link itself. That text is
+//             untrusted: it is validated into a clean model, every piece is
+//             escaped on render, and nothing runs until Run it is pressed.
+const TYPE_CODE = { FLOAT:"F", COLOR:"C", STRING:"S", BOOLEAN:"B" };
+const TYPE_NAME = { F:"FLOAT", C:"COLOR", S:"STRING", B:"BOOLEAN" };
+const LIM = { link:24000, colls:6, modes:6, vars:40, name:80, expr:4000, gf:8000, text:300, title:120 };
+const b64uEncode = t => btoa(Array.from(new TextEncoder().encode(t), b => String.fromCharCode(b)).join(""))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64uDecode = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0)));
+const plainText = html => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent; };
+
+function packExample(ex, model){
+  const o = { t: (ex.shared ? ex.title : plainText(ex.title)).slice(0, LIM.title) };
+  if (model.globalFunctions) o.g = model.globalFunctions;
+  o.c = Object.entries(model.collections).map(([n, c]) => ({ n, m: c.modes, v: c.vars.map(v => {
+    const p = { n: v.name, t: TYPE_CODE[v.type] };
+    if (v.description) p.x = v.description;
+    const vals = c.modes.map(m => {
+      const x = (v.values || {})[m];
+      if (x === undefined) return null;
+      return v.type === "COLOR" && typeof x !== "string" ? figToHex(x) : x;
+    });
+    if (vals.some(x => x !== null)) p.v = vals;
+    return p;
+  })}));
+  return o;
+}
+function unpackExample(o){
+  const bad = why => { throw new Error(why); };
+  const text = (x, max) => (typeof x === "string" && x.length <= max) ? x : bad("text");
+  const name = x => {
+    text(x, LIM.name);
+    if (!x.trim() || /[\u0000-\u001f]/.test(x) || ["__proto__","constructor","prototype"].includes(x)) bad("name");
+    return x;
+  };
+  const value = (type, x) => {
+    if (type === "FLOAT") return (typeof x === "number" && isFinite(x)) ? x : bad("number");
+    if (type === "BOOLEAN") return typeof x === "boolean" ? x : bad("boolean");
+    if (type === "COLOR"){
+      const c = typeof x === "string" && x.length <= 40 ? cl.parse(x) : null;
+      return c ? cl.formatHex(c) : bad("color");
+    }
+    return text(x, LIM.text);
+  };
+  if (!o || typeof o !== "object" || !Array.isArray(o.c) || !o.c.length || o.c.length > LIM.colls) bad("shape");
+  const model = { collections: {} };
+  if (o.g != null) model.globalFunctions = text(o.g, LIM.gf);
+  let count = 0;
+  for (const c of o.c){
+    const cName = name(c && c.n);
+    if (Object.hasOwn(model.collections, cName)) bad("duplicate collection");
+    if (!Array.isArray(c.m) || !c.m.length || c.m.length > LIM.modes) bad("modes");
+    const modes = c.m.map(name);
+    if (new Set(modes).size !== modes.length || !Array.isArray(c.v)) bad("modes");
+    const vars = c.v.map(v => {
+      if (++count > LIM.vars || !v || typeof v !== "object") bad("vars");
+      const type = Object.hasOwn(TYPE_NAME, v.t) ? TYPE_NAME[v.t] : bad("type");
+      const out = { name: name(v.n), type, values: {} };
+      if (v.x != null && v.x !== "") out.description = text(v.x, LIM.expr);
+      if (v.v != null){
+        if (!Array.isArray(v.v) || v.v.length !== modes.length) bad("values");
+        v.v.forEach((x, i) => { if (x !== null) out.values[modes[i]] = value(type, x); });
+      }
+      if (!out.description && modes.some(m => out.values[m] === undefined)) bad("missing value");
+      if (out.description && Object.keys(out.values).length) out.editable = false;
+      return out;
+    });
+    model.collections[cName] = { modes, vars };
+  }
+  return { title: o.t == null ? "Shared example" : text(o.t, LIM.title), model, shared:true, gated:true, manual:true };
+}
+function shareUrl(ex, model){
+  const base = location.href.split("#")[0];
+  const now = JSON.stringify(packExample(ex, model));
+  if (ex.key && !ex.shared && now === JSON.stringify(packExample(ex, ex.model))) return base + "#ex=" + ex.key;
+  return base + "#s=1." + b64uEncode(now);
+}
+function openFromHash(){
+  let hash = location.hash.slice(1);
+  try { hash = decodeURIComponent(hash); } catch (e) {}
+  let ex = null;
+  if (hash.startsWith("ex=")){
+    const key = hash.slice(3);
+    if (Object.hasOwn(EXAMPLES, key)) ex = EXAMPLES[key];
+  } else if (hash.startsWith("s=1.")){
+    try {
+      if (hash.length > LIM.link) throw new Error("too long");
+      ex = unpackExample(JSON.parse(b64uDecode(hash.slice(4))));
+    } catch (e) { ex = null; }
+  } else return;
+  const sec = document.getElementById("shared"), host = document.getElementById("shared-play");
+  closePop();
+  (host._eds||[]).forEach(e => e.dispose());
+  host._eds = []; host._armed = false; host._renderPreview = null; clearTimeout(host._t);
+  sec.hidden = false;
+  if (ex) mount(host, ex);
+  else host.innerHTML = `<div class="playhead"><h4>This link could not be opened</h4><p class="hint">It may have been cut off when it was copied. The examples below all work.</p></div>`;
+  sec.scrollIntoView();
 }
 
 // ---------- the examples: descriptions carry the full {{ }} wrapper,
@@ -1029,10 +1169,98 @@ weather: {
   ]}}}},
 };
 
+// ---------- linkable examples: no slot on the page, opened with #ex=<name>.
+//            Pinned against the real engine in the plugin's tests, like the rest. ----------
+const swatches = (gv, coll, names) => `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${names.map(n =>
+  `<div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="width:44px;height:44px;border-radius:8px;border:1px solid var(--figma-color-border);background:${gv(coll,n)}"></div><div class="cap">${n}</div></div>`).join("")}</div>`;
+const sizes = (gv, coll, names, sample) => names.map(n => { const s = Number(gv(coll,n)) || 0;
+  return `<div style="font:600 ${Math.max(1,Math.min(s,46))}px/1.1 Inter;white-space:nowrap">${sample}</div><div class="cap">${n} · ${Math.round(s*100)/100}</div>`; }).join("");
+Object.assign(EXAMPLES, {
+"type-scale": {
+  title: "Type scale: each step is the one before it, times the ratio",
+  hint: "Change font-size or font-ratio and every step follows. The last row reads its step number from its own name: rename it to font-size-5.",
+  preview: gv => sizes(gv, "Type", ["font-size","font-size-1","font-size-2","font-size-3"], "Aa"),
+  model: { collections: { "Type": { modes:["Value"], vars:[
+    { name:"font-size", type:"FLOAT", values:{ Value:19.2 } },
+    { name:"font-ratio", type:"FLOAT", values:{ Value:1.333 } },
+    { name:"font-size-1", type:"FLOAT", values:{}, description:D("$('font-size') * $('font-ratio')") },
+    { name:"font-size-2", type:"FLOAT", values:{}, description:D("$('font-size-1') * $('font-ratio')") },
+    { name:"font-size-3", type:"FLOAT", values:{}, description:D("Math.round($('font-size-2') * $('font-ratio') * 100) / 100") },
+    { name:"font-size-4", type:"FLOAT", values:{}, editableName:true, description:D("Math.round($('font-size') * Math.pow($('font-ratio'), Number($$().name.split('-').pop())) * 100) / 100") },
+  ]}}}},
+"heading-scale": {
+  title: "Heading sizes from a base size and a factor",
+  hint: "p is the base, factor is the ratio. Try a factor of 1.25.",
+  preview: gv => sizes(gv, "Type", ["h4","h5","h6","p"], "Heading"),
+  model: { collections: { "Type": { modes:["Value"], vars:[
+    { name:"p", type:"FLOAT", values:{ Value:18 } },
+    { name:"factor", type:"FLOAT", values:{ Value:1.2 } },
+    { name:"h6", type:"FLOAT", values:{}, description:D("Math.round($p * $factor)") },
+    { name:"h5", type:"FLOAT", values:{}, description:D("Math.round($p * Math.pow($factor, 2))") },
+    { name:"h4", type:"FLOAT", values:{}, description:D("Math.round($p * Math.pow($factor, 3))") },
+  ]}}}},
+"percent-line-height": {
+  title: "Line height and letter spacing as a percentage of the font size",
+  hint: "A percentage is the font size times a factor, so compute the pixels from the size variable. Change a font size, or the percent, in either mode.",
+  preview: gv => `<p style="margin:0;font:400 ${gv("Typography","font-size/body")}px/${gv("Typography","line-height/body")}px Inter;letter-spacing:${gv("Typography","letter-spacing/body")}px">Body text set from one size variable. The line height follows it.</p><div class="cap">body · ${gv("Typography","font-size/body")} / ${gv("Typography","line-height/body")}</div>`,
+  model: { collections: { "Typography": { modes:["Default","Compact"], vars:[
+    { name:"font-size/body", type:"FLOAT", values:{ Default:16, Compact:14 } },
+    { name:"font-size/heading", type:"FLOAT", values:{ Default:32, Compact:28 } },
+    { name:"line-height-percent", type:"FLOAT", values:{ Default:150, Compact:150 } },
+    { name:"line-height/body", type:"FLOAT", values:{}, description:D("Math.round($('font-size/body') * 1.5)") },
+    { name:"line-height/heading", type:"FLOAT", values:{}, description:D("Math.round($('font-size/heading') * 1.2)") },
+    { name:"line-height/body-pct", type:"FLOAT", values:{}, description:D("Math.round($('font-size/body') * $('line-height-percent') / 100)") },
+    { name:"letter-spacing/body", type:"FLOAT", values:{}, description:D("$('font-size/body') * -0.02") },
+    { name:"letter-spacing/heading", type:"FLOAT", values:{}, description:D("Math.round($('font-size/heading') * -0.02 * 100) / 100") },
+  ]}}}},
+"oklch-offset": {
+  title: "A color shifted in lightness and hue (OKLCH)",
+  hint: "The offsets are number variables. Hue wraps around, and the result is clipped back into the displayable range. The last two rows read a channel out of the color.",
+  preview: gv => swatches(gv, "Color", ["brand","brand-shifted","surface"]),
+  model: { collections: { "Color": { modes:["Value"], vars:[
+    { name:"brand", type:"COLOR", values:{ Value:"#3366FF" } },
+    { name:"lightness-offset", type:"FLOAT", values:{ Value:-0.06 } },
+    { name:"hue-offset", type:"FLOAT", values:{ Value:30 } },
+    { name:"brand-shifted", type:"COLOR", values:{},
+      description:"{{\nconst c = cl.oklch(cv($brand));\ncl.formatHex(cl.clampRgb(cl.rgb({\n  mode: 'oklch',\n  l: c.l + $('lightness-offset'),\n  c: c.c,\n  h: (c.h + $('hue-offset') + 360) % 360\n})))\n}}" },
+    { name:"surface", type:"COLOR", values:{},
+      description:D("const c = cl.oklch(cv($brand)); cl.formatHex(cl.clampRgb(cl.rgb({ mode: 'oklch', l: 0.96, c: 0.02, h: c.h })))") },
+    { name:"brand-hue", type:"FLOAT", values:{}, description:D("Math.round(cl.oklch(cv($brand)).h)") },
+    { name:"brand-lightness", type:"FLOAT", values:{}, description:D("Math.round(cl.oklch(cv($brand)).l * 100)") },
+  ]}}}},
+"color-modifiers": {
+  title: "Opacity and saturation variants of one base color",
+  hint: "Pick a new base color: the variants follow. The spacing row is the same idea with a number.",
+  model: { collections: {
+    "Palette": { modes:["Value"], vars:[
+      { name:"base", type:"COLOR", values:{ Value:"#3366FF" } },
+      { name:"base-50", type:"COLOR", values:{}, description:D("cd($base).alpha(0.5)") },
+      { name:"base-muted", type:"COLOR", values:{}, description:D("cd($base).desaturate(0.2)") },
+      { name:"base-muted-50", type:"COLOR", values:{}, description:D("cd($base).desaturate(0.2).alpha(0.5)") },
+    ]},
+    "Spacing": { modes:["Value"], vars:[
+      { name:"spacing/base", type:"FLOAT", values:{ Value:8 } },
+      { name:"spacing/lg", type:"FLOAT", values:{}, description:D("$('spacing/base') * 3") },
+    ]},
+  }}},
+"tint-shade": {
+  title: "Tint and shade of a color",
+  hint: "A tint is a mix with white, a shade is a mix with black. Change primary, or the 0.2.",
+  preview: gv => swatches(gv, "Brand", ["primary-shade-20","primary","primary-tint-20"]),
+  model: { collections: { "Brand": { modes:["Value"], vars:[
+    { name:"primary", type:"COLOR", values:{ Value:"#3366FF" } },
+    { name:"primary-shade-20", type:"COLOR", values:{}, description:D("cd($primary).mix('#000000', 0.2)") },
+    { name:"primary-tint-20", type:"COLOR", values:{}, description:D("cd($primary).mix('#ffffff', 0.2)") },
+  ]}}}},
+});
+Object.entries(EXAMPLES).forEach(([key, ex]) => { ex.key = key; });
+
 document.querySelectorAll("[data-example]").forEach(el=>{
   const ex = EXAMPLES[el.dataset.example];
   if (ex) mount(el, ex);
 });
+openFromHash();
+addEventListener("hashchange", openFromHash);
 </script>
 </body>
 </html>

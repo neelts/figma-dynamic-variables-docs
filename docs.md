@@ -187,6 +187,19 @@ Every recipe below is live-editable on the
 [interactive page](https://neelts.github.io/figma-dynamic-variables-docs/),
 and pinned as a test against the real engine in the plugin repository.
 
+More live examples, each with its own link:
+
+- [Type scale where each step is the previous one times a ratio](https://neelts.github.io/figma-dynamic-variables-docs/#ex=type-scale)
+- [Heading sizes from a base size and a factor](https://neelts.github.io/figma-dynamic-variables-docs/#ex=heading-scale)
+- [Line height and letter spacing as a percentage of the font size](https://neelts.github.io/figma-dynamic-variables-docs/#ex=percent-line-height)
+- [A color shifted in lightness and hue (OKLCH), driven by number variables](https://neelts.github.io/figma-dynamic-variables-docs/#ex=oklch-offset)
+- [Opacity and saturation variants of one base color](https://neelts.github.io/figma-dynamic-variables-docs/#ex=color-modifiers)
+- [Tint and shade of a color](https://neelts.github.io/figma-dynamic-variables-docs/#ex=tint-shade)
+
+Every playground on the interactive page has a **share** button that copies a
+link to it, including your edits. A link that carries its own formulas shows
+them first and runs nothing until you press *Run it*.
+
 ### The classic: concentric corner radius
 
 The plugin's cover formula, in its everyday form: a card wraps a rounded
